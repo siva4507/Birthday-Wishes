@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;color:#fff;background:#111;overflow-x:hidden}
+section{position:relative;padding:90px 8%}
+.bg-fixed{background:url('bg0.jpg') center/cover fixed}
+.hero{
+min-height:180vh;display:flex;align-items:center;justify-content:center;
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('gallery1.jpg') center/cover;
+}
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.15);
+box-shadow:0 8px 40px rgba(0,0,0,.3);
+border-radius:30px;
+}
+.hero-card{max-width:900px;padding:50px;text-align:center}
+h1{font-family:'Great Vibes',cursive;font-size:5rem}
+.subtitle{font-size:1.3rem;margin:20px 0}
+.btn{padding:14px 30px;border-radius:40px;border:none;cursor:pointer}
+.memories{
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('bg1.jpg') center/cover fixed;
+}
+.gallery{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px
+}
+.gallery img{
+width:100%;height:340px;object-fit:cover;border-radius:25px;
+transition:.5s;border:1px solid rgba(255,255,255,.2)
+}
+.gallery img:hover{transform:scale(1.05)}
+.letter{
+background: url(foot.jpg) 2% 25% / cover;
+}
+.letter-box{max-width:900px;margin:auto;padding:40px;line-height:2}
+.cake-banner{
+background: url(gallery0.jpg) 48% 19% / cover;
+min-height:70vh;display:flex;align-items:center;justify-content:center;
+}
+.floating{
+position:fixed;font-size:24px;animation:float 10s linear infinite;opacity:.6
+}
+@keyframes float{
+from{transform:translateY(100vh)}to{transform:translateY(-120px)}
+}
+.reveal{opacity:0;transform:translateY(60px);transition:1s}
+.reveal.active{opacity:0.9;transform:none}
+@media(max-width:768px){h1{font-size:3rem}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="glass hero-card">
+<h1>Happy Birthday My Love ❤️</h1>
+<p class="subtitle" id="typing"></p>
+<p>
+Today isn't just your birthday. It's the celebration of the day my favorite person came into this world.
+</p>
+</div>
+</section>
+
+<section class="cake-banner">
+<div class="glass hero-card reveal">
+<h2>🎂 A Special Day For A Special Girl</h2>
+<p>May your smile never fade and your dreams always find their way to reality.</p>
+</div>
+</section>
+
+<section class="memories">
+<h2 style="text-align:center;margin-bottom:40px">📸 Our Beautiful Memories</h2>
+<div class="gallery">
+<img src="gallery0.jpg">
+<img src="gallery1.jpg">
+<img src="gallery2.jpg">
+</div>
+</section>
+
+<section class="letter">
+<div class="glass letter-box reveal">
+<h2 style="text-align: center;">A Letter For You</h2>
+<p>
+You are one of the most beautiful chapters of my life.
+Thank you for every smile, every conversation, every memory and every moment.
+I hope this birthday brings happiness, peace, success and everything your heart wishes for.
+</p>
+<p>
+No matter how many birthdays pass, you'll always be someone very special to me. ❤️
+</p>
+<p style="margin-top:40px;font-family:'Great Vibes',cursive;font-size:2rem;text-align:center;">
+Forever Yours,<br>
+Praveenkumar ❤️
+</p>
+</div>
+</section>
+<footer style="text-align:center;padding:10px;background:#403c2f;">
+Made with ❤️ by Praveenkumar
+</footer>
+<script>
+const msg="Every love story is special, but ours is my favorite. ❤️";
+let i=0;
+(function t(){
+if(i<msg.length){
+document.getElementById('typing').innerHTML+=msg[i++];
+setTimeout(t,55);
+}
+})();
+
+for(let i=0;i<30;i++){
+let h=document.createElement('div');
+h.className='floating';
+h.innerHTML='❤️';
+h.style.left=Math.random()*100+'vw';
+h.style.animationDuration=(6+Math.random()*8)+'s';
+document.body.appendChild(h);
+}
+
+const obs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting)e.target.classList.add('active');
+});
+});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
